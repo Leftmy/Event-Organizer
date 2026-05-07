@@ -5,7 +5,6 @@ class Event < ApplicationRecord
     completed: 2,
     cancelled: 3
   }
-  
   validates :title, presence: true
   validates :location, presence: true
 end

@@ -1,0 +1,25 @@
+<h1><%= @event.title %></h1>
+
+<p>
+  Category:
+  <%= @event.category %>
+</p>
+
+<p>
+  Location:
+  <%= @event.location %>
+</p>
+
+<p>
+  Status:
+  <%= @event.status %>
+</p>
+
+<p>
+  Price:
+  <%= @event.price %>
+</p>
+
+<%= link_to "Edit", edit_event_path(@event) %>
+|
+<%= link_to "Back", events_path %>

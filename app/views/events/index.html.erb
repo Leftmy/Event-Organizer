@@ -1,0 +1,29 @@
+<h1>Events</h1>
+
+<%= link_to "New Event", new_event_path, class: "btn btn-primary" %>
+
+<ul class="event-list">
+  <% @events.each do |event| %>
+    <li class="event-item">
+      
+      <div class="event-main">
+        <%= link_to event.title, event, class: "event-title" %>
+        <span class="badge"><%= event.status %></span>
+      </div>
+
+      <div class="actions">
+        <%= link_to "Edit", edit_event_path(event), class: "btn btn-small" %>
+
+        <%= button_to "Delete",
+            event,
+            method: :delete,
+            data: { turbo_confirm: "Are you sure?" },
+            class: "btn btn-danger btn-small"
+        %>
+      </div>
+
+    </li>
+  <% end %>
+</ul>
+
+<%= link_to "Planned events", planned_events_path, class: "btn btn-link" %>

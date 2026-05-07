@@ -1,0 +1,11 @@
+<h1>Planned Events</h1>
+
+<ul>
+  <% @events.each do |event| %>
+    <li>
+      <%= link_to event.title, event %>
+    </li>
+  <% end %>
+</ul>
+
+<%= link_to "Back", events_path %>

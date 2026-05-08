@@ -1,11 +1,31 @@
-<h1>Planned Events</h1>
+<h1 class="mb-4">Planned Events</h1>
 
-<ul>
-  <% @events.each do |event| %>
-    <li>
-      <%= link_to event.title, event %>
-    </li>
-  <% end %>
-</ul>
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Price</th>
+        <th></th>
+      </tr>
+    </thead>
 
-<%= link_to "Back", events_path %>
+    <tbody>
+      <% @events.each do |event| %>
+        <tr>
+          <td><%= link_to event.title, event %></td>
+          <td><%= event.location %></td>
+          <td>
+              <%= status_badge(event.status) %>
+          </td>
+          <td><%= number_to_currency(event.price) %></td>
+          <td>
+            <%= link_to "Back to All", events_path, class: "btn btn-sm btn-secondary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

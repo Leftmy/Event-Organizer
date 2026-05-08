@@ -5,6 +5,7 @@
     <thead>
       <tr>
         <th>Title</th>
+        <th>Description</th>
         <th>Location</th>
         <th>Status</th>
         <th>Price</th>
@@ -16,10 +17,9 @@
       <% @events.each do |event| %>
         <tr>
           <td><%= link_to event.title, event %></td>
+          <td><%= event.description %></td>
           <td><%= event.location %></td>
-          <td>
-              <%= status_badge(event.status) %>
-          </td>
+          <td><%= status_badge(event) %></td>
           <td><%= number_to_currency(event.price) %></td>
           <td>
             <%= link_to "Back to All", events_path, class: "btn btn-sm btn-secondary" %>

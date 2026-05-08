@@ -5,6 +5,11 @@
     <%= f.text_field :title, class: "form-control" %>
   </div>
 
+  <div class="col-md-4">
+    <%= f.label :description, class: "form-label" %>
+    <%= f.text_area :description, step: 0.01, class: "form-control" %>
+  </div>
+
   <div class="col-md-6">
     <%= f.label :category, class: "form-label" %>
     <%= f.select :category,

@@ -1,6 +1,14 @@
 Rails.application.routes.draw do
   resources :categories
+  resources :participants
   get "/events/planned", to: "events#planned", as: :planned_events
+  get "/events/cancelled", to: "events#cancelled_events", as: :cancelled_events
+  get "/events/upcoming", to: "events#upcoming_events", as: :upcoming_events
+  get "/events/cancelled-only", to: "events#cancelled_only", as: :cancelled_only
+  get "/events/search", to: "events#search", as: :search
+  get "events/completed", to: "events#completed_events", as: :completed_events
+  get "events/free", to: "events#free_events", as: :free_events
+  get "events/this_week", to: "events#this_week", as: :this_week_events
   resources :events
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

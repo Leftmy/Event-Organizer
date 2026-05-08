@@ -7,4 +7,14 @@ class Event < ApplicationRecord
   }
   validates :title, presence: true
   validates :location, presence: true
+  
+  scope :planned_events, -> { where(status: statuses[:planned]) }
+
+  scope :completed_events, -> { where(status: statuses[:completed]) }
+
+  scope :free, -> { where(price: 0) }
+
+  scope :this_week, -> {
+    where(start_date: Date.current.beginning_of_week..Date.current.end_of_week)
+  }
 end

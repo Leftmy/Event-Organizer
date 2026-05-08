@@ -45,8 +45,41 @@ class EventsController < ApplicationController
   end
 
   # custom action
-  def planned
+  """def planned
     @events = Event.planned
+  end
+  """
+   def planned
+    @events = Event.planned_events.order(:start_date)
+  end
+
+  def completed_events
+    @events = Event.completed_events.order(:start_date)
+  end
+
+  def free_events
+    @events = Event.free.order(:start_date)
+  end
+
+  def this_week
+    @events = Event.this_week.order(:start_date)
+  end
+
+  def cancelled_events
+    @events = Event.where(status: :cancelled).order(:start_date)
+  end
+
+  def upcoming_events
+    @events = Event.order(:start_date).limit(3)
+  end
+
+  def cancelled_only
+    @events = Event.cancelled
+  end
+
+  def search
+    keyword = params[:q]
+    @events = Event.where("title LIKE ?", "%#{keyword}%")
   end
 
   private
@@ -58,6 +91,7 @@ class EventsController < ApplicationController
   def event_params
     params.require(:event).permit(
       :title,
+      :description,
       :category,
       :location,
       :start_date,

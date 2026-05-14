@@ -5,7 +5,7 @@
 
     <p><strong>Description:</strong> <%= @event.description %></p>
 
-    <p><strong>Category:</strong> <%= @event.category %></p>
+    <p><strong>Category:</strong> <%= @event.category&.name %></p>
 
     <p><strong>Location:</strong> <%= @event.location %></p>
 

@@ -1,13 +1,18 @@
 class Event < ApplicationRecord
-    enum :status, {
+  belongs_to :category
+
+  has_many :participants, dependent: :destroy
+
+  enum :status, {
     planned: 0,
     ongoing: 1,
     completed: 2,
     cancelled: 3
   }
+
   validates :title, presence: true
   validates :location, presence: true
-  
+
   scope :planned_events, -> { where(status: statuses[:planned]) }
 
   scope :completed_events, -> { where(status: statuses[:completed]) }

@@ -92,7 +92,7 @@ class EventsController < ApplicationController
     params.require(:event).permit(
       :title,
       :description,
-      :category,
+      :category_id,
       :location,
       :start_date,
       :end_date,

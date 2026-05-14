@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_08_004928) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_14_201935) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,7 +21,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_08_004928) do
   end
 
   create_table "events", force: :cascade do |t|
-    t.string "category"
+    t.bigint "category_id"
     t.datetime "created_at", null: false
     t.text "description"
     t.date "end_date"
@@ -31,6 +31,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_08_004928) do
     t.integer "status"
     t.string "title"
     t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_events_on_category_id"
   end
 
   create_table "participants", force: :cascade do |t|
@@ -39,4 +40,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_08_004928) do
     t.string "name"
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "events", "categories"
 end

@@ -8,7 +8,7 @@ class Event < ApplicationRecord
   has_many :event_locations, dependent: :destroy
 
   has_many :locations, through: :event_locations
-  
+
 
   enum :status, {
     planned: 0,

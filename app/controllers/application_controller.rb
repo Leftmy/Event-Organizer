@@ -1,5 +1,4 @@
 class ApplicationController < ActionController::Base
-
   include Devise::Controllers::Helpers
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
@@ -12,5 +11,4 @@ class ApplicationController < ActionController::Base
   def after_sign_out_path_for(resource_or_scope)
     events_path
   end
-
 end

@@ -70,6 +70,7 @@ gem "rubocop-rails", "~> 2.34", group: :development
 gem "devise"
 
 group :development, :test do
-  gem 'rspec-rails'
-  gem 'factory_bot_rails'
+  gem "rspec-rails"
+  gem "factory_bot_rails"
+  gem "shoulda-matchers"
 end

@@ -18,6 +18,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - ruby-backend
   app:
     build: 
       context: .
@@ -25,6 +27,9 @@ services:
     env_file:
     - .env
     container_name: app_rails
+    depends_on:
+      db:
+        condition: service_healthy
     command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -b 0.0.0.0"
     volumes:
       - .:/app
@@ -34,7 +39,12 @@ services:
     tty: true
     ports:
      - "3000:3000"
+    networks:
+      - ruby-backend
 
 volumes:
   postgres_data:
   bundle:
+
+networks:
+  ruby-backend:

@@ -4,7 +4,7 @@ class Event < ApplicationRecord
   has_many :participants, dependent: :destroy
 
   has_many :event_locations, dependent: :destroy
-  
+
   has_many :locations, through: :event_locations
 
   enum :status, {
@@ -15,17 +15,17 @@ class Event < ApplicationRecord
   }
 
   scope :planned_events, -> { where(status: statuses[:planned]) }
-  
+
   scope :completed_events, -> { where(status: statuses[:completed]) }
-  
+
   scope :free, -> { where(price: 0) }
-  
+
   scope :this_week, -> {
     where(start_date: Date.current.beginning_of_week..Date.current.end_of_week)
   }
 
-  validates :title, 
-            presence: true, 
+  validates :title,
+            presence: true,
             length: { minimum: 3, maximum: 100 }
 
   validates :price,

@@ -93,11 +93,11 @@ class EventsController < ApplicationController
       :title,
       :description,
       :category_id,
-      :location,
       :start_date,
       :end_date,
       :price,
-      :status
+      :status,
+      location_ids: [],
     )
   end
 end

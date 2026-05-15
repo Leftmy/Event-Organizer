@@ -7,7 +7,7 @@
 
     <p><strong>Category:</strong> <%= @event.category&.name %></p>
 
-    <p><strong>Location:</strong> <%= @event.location %></p>
+    <p><strong>Location:</strong> <%= @event.locations.map(&:name).join(", ") %></p>
 
     <p>
       <strong>Status:</strong>

@@ -2,15 +2,34 @@
 
 <% content_for :title, "Categories" %>
 
+<div class="mb-3">
+  <div class="btn-group">
+
+    <%= link_to "All Categories",
+                categories_path,
+                class: "btn btn-outline-primary" %>
+
+    <%= link_to "New Category",
+                new_category_path,
+                class: "btn btn-outline-primary" %>
+
+  </div>
+</div>
+
 <h1>Categories</h1>
 
 <div id="categories">
   <% @categories.each do |category| %>
-    <%= render category %>
-    <p>
-      <%= link_to "Show this category", category %>
-    </p>
+
+    <div class="card mb-3 p-3">
+
+      <%= render category %>
+
+      <%= link_to "Show this category",
+                  category,
+                  class: "btn btn-sm btn-secondary mt-2" %>
+
+    </div>
+
   <% end %>
 </div>
-
-<%= link_to "New category", new_category_path %>

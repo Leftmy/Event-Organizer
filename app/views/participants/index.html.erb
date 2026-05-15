@@ -1,32 +1,29 @@
-<h1 class="mb-4">Participants</h1>
+<% content_for :title, "Participants" %>
 
-<%= link_to "New Participant", new_participant_path, class: "btn btn-primary mb-3" %>
+<div class="mb-3">
+  <div class="btn-group">
 
-<table class="table table-striped">
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Event ID</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
+    <%= link_to "All Participants",
+                participants_path,
+                class: "btn btn-outline-primary" %>
 
-  <tbody>
-    <% @participants.each do |participant| %>
-      <tr>
-        <td><%= link_to participant.name, participant %></td>
-        <td><%= participant.event_id %></td>
-        <td>
-          <%= link_to "Edit", edit_participant_path(participant), class: "btn btn-sm btn-primary" %>
+    <%= link_to "New Participant",
+                new_participant_path,
+                class: "btn btn-outline-primary" %>
 
-          <%= button_to "Delete",
-              participant,
-              method: :delete,
-              class: "btn btn-sm btn-danger",
-            form: { style: "display:inline" }
-          %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+  </div>
+</div>
+
+<h1>Participants</h1>
+
+<div id="participants">
+  <% @participants.each do |participant| %>
+
+    <div class="card mb-3 p-3">
+
+      <%= render participant %>
+
+    </div>
+
+  <% end %>
+</div>

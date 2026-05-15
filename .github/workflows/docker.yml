@@ -1,4 +1,4 @@
-name: Docker
+name: Docker CI
 
 on:
   push:
@@ -7,19 +7,23 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    needs: test
+
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Log in to DockerHub
+      - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/todo_app:latest
+          tags: ghcr.io/${{ github.repository }}:latest

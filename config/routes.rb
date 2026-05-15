@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  devise_for :users
+
   resources :categories
   resources :participants
   get "/events/planned", to: "events#planned", as: :planned_events

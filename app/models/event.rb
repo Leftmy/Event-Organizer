@@ -1,4 +1,6 @@
 class Event < ApplicationRecord
+  belongs_to :user
+
   belongs_to :category
 
   has_many :participants, dependent: :destroy
@@ -6,6 +8,7 @@ class Event < ApplicationRecord
   has_many :event_locations, dependent: :destroy
 
   has_many :locations, through: :event_locations
+  
 
   enum :status, {
     planned: 0,

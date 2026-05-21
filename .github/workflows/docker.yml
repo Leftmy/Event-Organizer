@@ -1,10 +1,10 @@
 name: Docker
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  workflow_run:
+    workflows: ["CI"]
+    types:
+     -completed
 
 jobs:
   build:
@@ -26,3 +26,6 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/leftmy/event-organizer:latest
+        
+        env:
+          RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}

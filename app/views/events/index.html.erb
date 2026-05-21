@@ -1,29 +1,85 @@
-<h1>Events</h1>
+<p style="color: green"><%= notice %></p>
 
-<%= link_to "New Event", new_event_path, class: "btn btn-primary" %>
+<% content_for :title, "Events" %>
 
-<ul class="event-list">
-  <% @events.each do |event| %>
-    <li class="event-item">
-      
-      <div class="event-main">
-        <%= link_to event.title, event, class: "event-title" %>
-        <span class="badge"><%= event.status %></span>
-      </div>
+<div class="mb-3">
 
-      <div class="actions">
-        <%= link_to "Edit", edit_event_path(event), class: "btn btn-small" %>
+  <div class="btn-group flex-wrap">
 
-        <%= button_to "Delete",
-            event,
-            method: :delete,
-            data: { turbo_confirm: "Are you sure?" },
-            class: "btn btn-danger btn-small"
-        %>
-      </div>
+    <%= link_to "All",
+                events_path,
+                class: "btn btn-outline-primary" %>
 
-    </li>
-  <% end %>
-</ul>
+    <%= link_to "New Event",
+                new_event_path,
+                class: "btn btn-outline-primary" %>
 
-<%= link_to "Planned events", planned_events_path, class: "btn btn-link" %>
+    <%= link_to "Planned",
+                planned_events_path,
+                class: "btn btn-outline-primary" %>
+
+    <%= link_to "Completed",
+                completed_events_path,
+                class: "btn btn-outline-primary" %>
+
+    <%= link_to "Free",
+                free_events_path,
+                class: "btn btn-outline-primary" %>
+
+    <%= link_to "This Week",
+                this_week_events_path,
+                class: "btn btn-outline-primary" %>
+
+  </div>
+
+</div>
+
+<h1 class="mb-3">Events</h1>
+
+<div class="table-responsive">
+
+  <table class="table table-striped table-hover align-middle">
+
+    <thead class="table-dark">
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Locations</th>
+        <th>Status</th>
+        <th>Price</th>
+        <th>Start date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @events.each do |event| %>
+        <tr>
+
+          <%= render event %>
+
+          <td class="d-flex gap-2">
+
+            <%= link_to "Show",
+                        event,
+                        class: "btn btn-sm btn-primary" %>
+
+            <%= link_to "Edit",
+                        edit_event_path(event),
+                        class: "btn btn-sm btn-outline-secondary" %>
+
+            <%= button_to "Delete",
+                          event_path(event),
+                          method: :delete,
+                          data: { confirm: "Are you sure?" },
+                          class: "btn btn-sm btn-danger" %>
+
+          </td>
+
+        </tr>
+      <% end %>
+    </tbody>
+
+  </table>
+
+</div>

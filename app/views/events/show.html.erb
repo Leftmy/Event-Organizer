@@ -1,25 +1,27 @@
-<h1><%= @event.title %></h1>
+<h1 class="mb-3"><%= @event.title %></h1>
 
-<p>
-  Category:
-  <%= @event.category %>
-</p>
+<div class="card">
+  <div class="card-body">
 
-<p>
-  Location:
-  <%= @event.location %>
-</p>
+    <p><strong>Description:</strong> <%= @event.description %></p>
 
-<p>
-  Status:
-  <%= @event.status %>
-</p>
+    <p><strong>Category:</strong> <%= @event.category&.name %></p>
 
-<p>
-  Price:
-  <%= @event.price %>
-</p>
+    <p><strong>Location:</strong> <%= @event.locations.map(&:name).join(", ") %></p>
 
-<%= link_to "Edit", edit_event_path(@event) %>
-|
-<%= link_to "Back", events_path %>
+    <p>
+      <strong>Status:</strong>
+      <%= status_badge(@event) %>
+    </p>
+
+    <p><strong>Price:</strong> <%= number_to_currency(@event.price) %></p>
+
+    <p><strong>Author:</strong><%= @event.user.email %></p>
+
+  </div>
+</div>
+
+<div class="mt-3">
+  <%= link_to "Edit", edit_event_path(@event), class: "btn btn-primary" %>
+  <%= link_to "Back", events_path, class: "btn btn-secondary" %>
+</div>

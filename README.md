@@ -20,5 +20,6 @@ Things you may want to cover:
 * Services (job queues, cache servers, search engines, etc.)
 
 * Deployment instructions
+![CI](https://github.com/Leftmy/Event-Organizer/actions/workflows/ci.yml/badge.svg)
 
 * ...

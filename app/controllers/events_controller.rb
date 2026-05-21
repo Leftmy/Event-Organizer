@@ -1,13 +1,16 @@
 class EventsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_event, only: %i[
     show
     edit
     update
     destroy
   ]
+  before_action :check_owner!, only: %i[edit update destroy]
+
 
   def index
-    @events = Event.all
+  @events = current_user.events
   end
 
   def show
@@ -21,14 +24,14 @@ class EventsController < ApplicationController
   end
 
   def create
-    @event = Event.new(event_params)
+  @event = current_user.events.build(event_params)
 
-    if @event.save
-      redirect_to @event, notice: "Event created successfully."
-    else
-      render :new, status: :unprocessable_entity
-    end
+  if @event.save
+    redirect_to @event, notice: "Event created successfully."
+  else
+    render :new, status: :unprocessable_entity
   end
+end
 
   def update
     if @event.update(event_params)
@@ -45,8 +48,44 @@ class EventsController < ApplicationController
   end
 
   # custom action
-  def planned
+  """def planned
     @events = Event.planned
+  end
+  """
+   def planned
+    @events = current_user.events.planned_events.order(:start_date)
+  end
+
+  def completed_events
+    @events = current_user.events.completed_events.order(:start_date)
+  end
+
+  def free_events
+    @events = current_user.events.free.order(:start_date)
+  end
+
+  def this_week
+    @events = current_user.events.this_week.order(:start_date)
+  end
+
+  def cancelled_events
+    @events = current_user.events.where(status: :cancelled).order(:start_date)
+  end
+
+  def upcoming_events
+    @events = current_user.events
+                      .where("start_date >= ?", Date.today)
+                      .order(:start_date)
+                      .limit(3)
+  end
+
+  def cancelled_only
+    @events = current_user.events.cancelled
+  end
+
+  def search
+    keyword = params[:q]
+    @events = current_user.events.where("title ILIKE ?", "%#{keyword}%")
   end
 
   private
@@ -55,15 +94,20 @@ class EventsController < ApplicationController
     @event = Event.find(params[:id])
   end
 
+  def check_owner!
+     redirect_to events_path, alert: "No permission" if @event.user != current_user
+  end
+
   def event_params
     params.require(:event).permit(
       :title,
-      :category,
-      :location,
+      :description,
+      :category_id,
       :start_date,
       :end_date,
       :price,
-      :status
+      :status,
+      location_ids: [],
     )
   end
 end

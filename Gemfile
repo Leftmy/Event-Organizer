@@ -65,4 +65,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "rubocop-rails", "~> 2.34", group: :development
+gem "rubocop-rails", "~> 2.35", group: :development

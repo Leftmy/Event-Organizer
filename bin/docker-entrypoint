@@ -1,8 +1,27 @@
-#!/bin/bash -e
+#!/bin/bash
+set -e
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
-  ./bin/rails db:prepare
+# Ensure bin/rails is executable
+chmod +x ./bin/rails
+
+# Default to production environment if not set
+RAILS_ENV=${RAILS_ENV:-production}
+export RAILS_ENV
+
+# Wait for the database to be ready
+if [ -n "$DATABASE_URL" ]; then
+  echo "Waiting for database to be ready..."
+  until bundle exec rails db:version >/dev/null 2>&1; do
+    echo "Database not ready, retrying in 2 seconds..."
+    sleep 2
+  done
 fi
 
-exec "${@}"
+# If running the rails server, run migrations
+if [ "${@: -2:1}" = "./bin/rails" ] && [ "${@: -1:1}" = "server" ]; then
+  echo "Running database migrations..."
+  bundle exec rails db:migrate
+fi
+
+# Execute the passed command
+exec "$@"

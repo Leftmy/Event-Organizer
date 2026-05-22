@@ -1,148 +1,16 @@
 {
   "1": {
-    "title": "Ruby конференція",
+    "title": "идBlah Blah",
     "participants": [
-      "Іван Петренко",
-      "Марія Коваль"
+      "Oleh Dmytruk"
     ],
     "locations": [
-      "Київ",
-      "Онлайн"
+      "Kyiv"
     ],
-    "category": "Конференція",
-    "start_date": "2024-03-01",
-    "end_date": "2024-03-03",
-    "price": 500.0,
+    "category": "Music",
+    "start_date": "2026-05-08",
+    "end_date": "2026-05-08",
+    "price": 123.0,
     "status": "planned"
-  },
-  "2": {
-    "title": "Python конференція",
-    "participants": [
-      "Тарас Бульба"
-    ],
-    "locations": [
-      "Черкаси"
-    ],
-    "category": "Конференція",
-    "start_date": "2026-05-01",
-    "end_date": "2026-05-02",
-    "price": 10.0,
-    "status": "cancelled"
-  },
-  "4": {
-    "title": "Хакатон з AI",
-    "participants": [
-      "Олег Сидоренко"
-    ],
-    "locations": [
-      "Львів"
-    ],
-    "category": "Хакатон",
-    "start_date": "2024-04-15",
-    "end_date": "2024-04-17",
-    "price": 0.0,
-    "status": "planned"
-  },
-  "5": {
-    "title": "Python конференція",
-    "participants": [
-      "Тарас Бульба"
-    ],
-    "locations": [
-      "Черкаси"
-    ],
-    "category": "Конференція",
-    "start_date": "2026-05-01",
-    "end_date": "2026-05-02",
-    "price": 10.0,
-    "status": "cancelled"
-  },
-  "6": {
-    "title": "Ruby конференція",
-    "participants": [
-      "Іван Петренко",
-      "Марія Коваль"
-    ],
-    "locations": [
-      "Київ",
-      "Онлайн"
-    ],
-    "category": "Конференція",
-    "start_date": "2024-03-01",
-    "end_date": "2024-03-03",
-    "price": 500.0,
-    "status": "planned"
-  },
-  "7": {
-    "title": "Хакатон з AI",
-    "participants": [
-      "Олег Сидоренко"
-    ],
-    "locations": [
-      "Львів"
-    ],
-    "category": "Хакатон",
-    "start_date": "2024-04-15",
-    "end_date": "2024-04-17",
-    "price": 0.0,
-    "status": "planned"
-  },
-  "8": {
-    "title": "Python конференція",
-    "participants": [
-      "Тарас Бульба"
-    ],
-    "locations": [
-      "Черкаси"
-    ],
-    "category": "Конференція",
-    "start_date": "2026-05-01",
-    "end_date": "2026-05-02",
-    "price": 10.0,
-    "status": "cancelled"
-  },
-  "9": {
-    "title": "Ruby конференція",
-    "participants": [
-      "Іван Петренко",
-      "Марія Коваль"
-    ],
-    "locations": [
-      "Київ",
-      "Онлайн"
-    ],
-    "category": "Конференція",
-    "start_date": "2024-03-01",
-    "end_date": "2024-03-03",
-    "price": 500.0,
-    "status": "planned"
-  },
-  "10": {
-    "title": "Хакатон з AI",
-    "participants": [
-      "Олег Сидоренко"
-    ],
-    "locations": [
-      "Львів"
-    ],
-    "category": "Хакатон",
-    "start_date": "2024-04-15",
-    "end_date": "2024-04-17",
-    "price": 0.0,
-    "status": "planned"
-  },
-  "11": {
-    "title": "Python конференція",
-    "participants": [
-      "Тарас Бульба"
-    ],
-    "locations": [
-      "Черкаси"
-    ],
-    "category": "Конференція",
-    "start_date": "2026-05-01",
-    "end_date": "2026-05-02",
-    "price": 10.0,
-    "status": "cancelled"
   }
 }

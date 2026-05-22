@@ -1,0 +1,25 @@
+---
+1:
+  :title: Ruby конференція
+  :participants:
+  - Іван Петренко
+  - Марія Коваль
+  :locations:
+  - Київ
+  - Онлайн
+  :category: Конференція
+  :start_date: '2024-03-01'
+  :end_date: '2024-03-03'
+  :price: 500.0
+  :status: planned
+2:
+  :title: Python конференція
+  :participants:
+  - Тарас Бульба
+  :locations:
+  - Черкаси
+  :category: Конференція
+  :start_date: '2026-05-01'
+  :end_date: '2026-05-02'
+  :price: 10.0
+  :status: cancelled
